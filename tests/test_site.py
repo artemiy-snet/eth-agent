@@ -44,7 +44,8 @@ def test_news_skips_service_commits_and_trailers():
     items = b.news(50)
     assert items and all(not b.SKIP.match(n["title"]) for n in items)
     assert all("Co-Authored-By" not in n["body"] and "Claude-Session" not in n["body"] for n in items)
-    assert any(n["kind"] == "release" and n["version"].startswith("v0.") for n in items)
+    # реліз шукаємо в усій історії: щоденні статті витісняють його з останніх 50 комітів
+    assert any(n["kind"] == "release" and n["version"].startswith("v0.") for n in b.news(0))
 
 
 class Resp(io.BytesIO):

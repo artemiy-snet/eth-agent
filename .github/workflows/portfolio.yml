@@ -16,7 +16,7 @@ on:
       pair:
         description: "Пара"
         type: choice
-        options: [ETHUSDT, BTCUSDT, SOLUSDT, BNBUSDT]
+        options: [ETHUSDT, BTCUSDT, SOLUSDT, BNBUSDT, PAXGUSDT]
         default: ETHUSDT
       preset:
         description: "Портфель"

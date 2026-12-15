@@ -85,7 +85,7 @@ def load_cached_filters(symbol: str, cache_dir: Path) -> SymbolFilters | None:
 
 def default_filters(symbol: str) -> SymbolFilters:
     """Типові фільтри для бектесту без мережі (крок кількості відрізняється між парами)."""
-    step = {"BTCUSDT": "0.00001", "ETHUSDT": "0.0001", "BNBUSDT": "0.001", "SOLUSDT": "0.001"}.get(symbol.upper(), "0.0001")
+    step = {"BTCUSDT": "0.00001", "ETHUSDT": "0.0001", "BNBUSDT": "0.001", "SOLUSDT": "0.001", "PAXGUSDT": "0.0001"}.get(symbol.upper(), "0.0001")
     return dataclasses.replace(ETHUSDT_DEFAULT, symbol=symbol.upper(), step_size=D(step))
 
 
